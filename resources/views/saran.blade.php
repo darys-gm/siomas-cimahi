@@ -224,9 +224,10 @@ document.getElementById('saranForm').addEventListener('submit', function(e) {
         body: formData
     })
     .then(response => {
+        // Jika response tidak OK (misal 422 Validasi Gagal), kita perlu mengambil JSON error-nya
         if (!response.ok) {
             return response.json().then(err => {
-                throw new Error(err.message || 'Terjadi kesalahan server');
+                throw { status: response.status, data: err };
             });
         }
         return response.json();
@@ -257,7 +258,18 @@ document.getElementById('saranForm').addEventListener('submit', function(e) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Saran';
         
-        errorText.textContent = error.message || 'Terjadi kesalahan jaringan. Silakan coba lagi.';
+        // LOGIKA BARU: Membaca pesan error spesifik dari validasi (termasuk kata kasar)
+        let pesanError = 'Terjadi kesalahan jaringan. Silakan coba lagi.';
+        
+        if (error.data && error.data.errors) {
+            // Ambil error pertama dari array validasi (kolom 'pesan')
+            const firstErrorKey = Object.keys(error.data.errors)[0];
+            pesanError = error.data.errors[firstErrorKey][0];
+        } else if (error.data && error.data.message) {
+            pesanError = error.data.message;
+        }
+
+        errorText.textContent = pesanError;
         errorMsg.classList.remove('hidden');
         
         setTimeout(() => {

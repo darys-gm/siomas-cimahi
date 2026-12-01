@@ -16,40 +16,56 @@ class SaranController extends Controller
     public function store(Request $request)
     {
         try {
-            // ============================================================
             // 🔒 ANTI-BOT: Honeypot
-            // Form di view harus punya input hidden name="website_url" yang
-            // seharusnya KOSONG. Kalau bot mengisi, langsung tolak.
-            // ============================================================
             if ($request->filled('website_url')) {
                 Log::warning('Honeypot triggered on saran form', [
                     'ip'         => $request->ip(),
                     'user_agent' => $request->userAgent(),
                 ]);
 
-                // Response sukses palsu agar bot tidak sadar ketahuan
                 return response()->json([
                     'success' => true,
                     'message' => 'Saran Anda berhasil dikirim. Terima kasih!'
                 ]);
             }
 
-            // ============================================================
             // 🔒 VALIDASI INPUT
-            // ============================================================
             $validated = $request->validate([
                 'nama'  => 'required|string|min:2|max:255',
-                'email' => 'nullable|string|max:255', // Opsional, boleh diisi '-'
-                'pesan' => 'required|string|min:3|max:5000', // Minimal 3 karakter
+                'email' => 'nullable|string|max:255',
+                'pesan' => 'required|string|min:3|max:5000',
             ], [
                 'nama.required' => 'Nama wajib diisi.',
                 'pesan.min'     => 'Pesan minimal 3 karakter.',
                 'pesan.max'     => 'Pesan maksimal 5000 karakter.',
             ]);
 
+            // ============================================================
+            // 🔒 PENGECEKAN KATA KASAR
+            // ============================================================
+            $badWords = config('badwords.words', []);
+            $pesanLower = strtolower($validated['pesan']);
+            $containsBadWord = false;
+
+            foreach ($badWords as $word) {
+                // Menggunakan Regex \b (word boundary) agar deteksi kata utuh
+                if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $pesanLower)) {
+                    $containsBadWord = true;
+                    break;
+                }
+            }
+
+            if ($containsBadWord) {
+                // Lempar error validasi agar ditangkap oleh AJAX
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'pesan' => ['Pesan Anda mengandung kata-kata yang tidak pantas. Mohon perbaiki terlebih dahulu.'],
+                ]);
+            }
+            // ============================================================
+
             $saran = Saran::create([
                 'nama'       => $validated['nama'],
-                'email'      => !empty($validated['email']) ? $validated['email'] : null, // Jika kosong, jadikan NULL
+                'email'      => !empty($validated['email']) ? $validated['email'] : null,
                 'pesan'      => $validated['pesan'],
                 'status'     => 'baru',
                 'ip_address' => $request->ip(),
