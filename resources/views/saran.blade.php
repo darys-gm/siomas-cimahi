@@ -30,7 +30,7 @@
                 </div>
 
                 <form id="saranForm" class="p-4 sm:p-6 md:p-8">
-                    @csrf
+                    @csrf <!-- Token CSRF Diletakkan di dalam form agar terbaca oleh scanner -->
                     
                     <!-- 🔒 HONEYPOT ANTI-BOT (Disembunyikan) -->
                     <div style="display: none;">
@@ -218,7 +218,7 @@ document.getElementById('saranForm').addEventListener('submit', function(e) {
     fetch("{{ route('saran.store') }}", {
         method: 'POST',
         headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            // X-CSRF-TOKEN tidak perlu di sini karena @csrf sudah masuk ke dalam FormData
             'Accept': 'application/json',
         },
         body: formData

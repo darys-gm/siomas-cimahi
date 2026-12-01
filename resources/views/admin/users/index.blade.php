@@ -524,11 +524,106 @@
             @endforeach
         </div>
         
-        <!-- ===== PAGINATION ===== -->
-        <div class="mt-4">
-            {{ $ormas->links() }}
+        <!-- ============================================ -->
+        <!-- PAGINATION CUSTOM DENGAN INPUT HALAMAN       -->
+        <!-- ============================================ -->
+        @if($ormas->hasPages())
+        <div class="mt-6 px-4 py-4 border-t border-gray-200 bg-gray-50 rounded-b-xl">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                <!-- Info Data -->
+                <div class="text-sm text-gray-600">
+                    Menampilkan <span class="font-bold">{{ $ormas->firstItem() }}</span> - 
+                    <span class="font-bold">{{ $ormas->lastItem() }}</span> dari 
+                    <span class="font-bold">{{ $ormas->total() }}</span> data
+                </div>
+
+                <!-- Navigasi Halaman -->
+                <div class="flex items-center gap-1">
+                    {{-- Previous Page Link --}}
+                    @if ($ormas->onFirstPage())
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </span>
+                    @else
+                        <a href="{{ $ormas->previousPageUrl() }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </a>
+                    @endif
+
+                    {{-- Halaman Info (Mobile) --}}
+                    <span class="md:hidden px-3 text-sm font-medium text-gray-700">
+                        Halaman {{ $ormas->currentPage() }} / {{ $ormas->lastPage() }}
+                    </span>
+
+                    {{-- Number Links (Desktop) --}}
+                    <div class="hidden md:flex items-center gap-1">
+                        @php
+                            $currentPage = $ormas->currentPage();
+                            $lastPage = $ormas->lastPage();
+                            $start = max(1, $currentPage - 1);
+                            $end = min($lastPage, $currentPage + 1);
+                        @endphp
+
+                        @if($currentPage > 2)
+                            <a href="{{ $ormas->url(1) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition text-xs">1</a>
+                            @if($currentPage > 3)
+                                <span class="px-1 text-gray-500">...</span>
+                            @endif
+                        @endif
+
+                        @for ($i = $start; $i <= $end; $i++)
+                            <a href="{{ $ormas->url($i) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border {{ $i == $currentPage ? 'border-blue-600 bg-blue-600 text-white font-bold' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100' }} transition text-xs">
+                                {{ $i }}
+                            </a>
+                        @endfor
+
+                        @if($currentPage < $lastPage - 1)
+                            @if($currentPage < $lastPage - 2)
+                                <span class="px-1 text-gray-500">...</span>
+                            @endif
+                            <a href="{{ $ormas->url($lastPage) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition text-xs">{{ $lastPage }}</a>
+                        @endif
+                    </div>
+
+                    {{-- Next Page Link --}}
+                    @if ($ormas->hasMorePages())
+                        <a href="{{ $ormas->nextPageUrl() }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </a>
+                    @else
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </span>
+                    @endif
+                </div>
+
+                <!-- Input Lompat Halaman -->
+                <div class="flex items-center gap-2">
+                    <label for="pageInput" class="text-sm text-gray-600 whitespace-nowrap">Ke Halaman:</label>
+                    <form method="GET" action="{{ request()->url() }}" class="flex items-center gap-2" id="jumpForm">
+                        {{-- Pertahankan semua query string yang ada (search, filter, dll) --}}
+                        @foreach(request()->except('page') as $key => $value)
+                            @if(is_array($value))
+                                @foreach($value as $v)
+                                    <input type="hidden" name="{{ $key }}[]" value="{{ $v }}">
+                                @endforeach
+                            @else
+                                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                            @endif
+                        @endforeach
+                        
+                        <input type="number" id="pageInput" name="page" min="1" max="{{ $ormas->lastPage() }}" value="{{ $ormas->currentPage() }}" 
+                               class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        <button type="submit" class="px-3 py-1 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition text-sm font-medium">
+                            Go
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
-        
+        @endif
+
         @else
         <div class="text-center py-8 bg-gray-50 rounded-lg">
             <i class="fas fa-folder-open text-4xl text-gray-300 block mb-3"></i>

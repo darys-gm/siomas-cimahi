@@ -393,99 +393,101 @@
                 @endforeach
             </div>
             
-            <!-- ===== PAGINATION - DENGAN ELLIPSIS & RESPONSIVE ===== -->
+            <!-- ============================================ -->
+            <!-- PAGINATION CUSTOM DENGAN INPUT HALAMAN       -->
+            <!-- ============================================ -->
             @if($ormas->hasPages())
-            <div class="px-3 sm:px-4 py-3 border-t border-gray-200">
-                <div class="flex flex-col items-center gap-3">
-                    <!-- Info Data -->
-                    <div class="text-xs sm:text-sm text-gray-500 text-center w-full">
-                        Menampilkan data {{ $ormas->firstItem() }} sampai {{ $ormas->lastItem() }} dari {{ $ormas->total() }} data
-                    </div>
+            <div class="px-3 sm:px-4 py-4 border-t border-gray-200 bg-gray-50/50">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                     
-                    <!-- Pagination Links -->
-                    <div class="pagination-wrapper flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 w-full">
+                    <!-- Info Data -->
+                    <div class="text-xs sm:text-sm text-gray-600 order-2 md:order-1 text-center md:text-left">
+                        Menampilkan <span class="font-bold">{{ $ormas->firstItem() }}</span> - 
+                        <span class="font-bold">{{ $ormas->lastItem() }}</span> dari 
+                        <span class="font-bold">{{ $ormas->total() }}</span> data
+                    </div>
+
+                    <!-- Navigasi Halaman -->
+                    <div class="flex items-center gap-1 order-1 md:order-2">
                         {{-- Previous Page Link --}}
                         @if ($ormas->onFirstPage())
-                            <span class="pagination-arrow inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-gray-100 text-xs sm:text-sm font-medium text-gray-400 cursor-not-allowed min-w-[28px] sm:min-w-[32px]">
-                                <i class="fas fa-chevron-left text-[9px] sm:text-xs"></i>
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed">
+                                <i class="fas fa-chevron-left text-xs"></i>
                             </span>
                         @else
-                            <a href="{{ $ormas->previousPageUrl() }}" class="pagination-arrow inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-white text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-red-300 transition min-w-[28px] sm:min-w-[32px]">
-                                <i class="fas fa-chevron-left text-[9px] sm:text-xs"></i>
+                            <a href="{{ $ormas->previousPageUrl() }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-chevron-left text-xs"></i>
                             </a>
                         @endif
 
-                        {{-- Pagination Elements --}}
-                        @php
-                            $currentPage = $ormas->currentPage();
-                            $lastPage = $ormas->lastPage();
-                            
-                            $showFirst = true;
-                            $showLast = true;
-                            $half = 1;
-                            $start = max(1, $currentPage - $half);
-                            $end = min($lastPage, $currentPage + $half);
-                            $showStartEllipsis = ($start > 2);
-                            $showEndEllipsis = ($end < $lastPage - 1);
-                        @endphp
-
-                        {{-- Halaman Pertama --}}
-                        @if($showFirst && $currentPage > 2)
-                            <a href="{{ $ormas->url(1) }}" class="pagination-number inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-white text-[10px] sm:text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-red-300 transition min-w-[24px] sm:min-w-[30px]">
-                                1
-                            </a>
-                        @endif
-
-                        {{-- Ellipsis awal --}}
-                        @if($showStartEllipsis)
-                            <span class="pagination-ellipsis inline-flex items-center justify-center px-1 sm:px-1.5 py-1 text-[10px] sm:text-xs font-medium text-gray-500 min-w-[16px] sm:min-w-[20px]">
-                                ...
-                            </span>
-                        @endif
-
-                        {{-- Halaman sebelum current --}}
-                        @if($currentPage > 1)
-                            <a href="{{ $ormas->url($currentPage - 1) }}" class="pagination-number inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-white text-[10px] sm:text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-red-300 transition min-w-[24px] sm:min-w-[30px]">
-                                {{ $currentPage - 1 }}
-                            </a>
-                        @endif
-
-                        {{-- Halaman current --}}
-                        <span class="pagination-number inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-red-600 bg-red-600 text-[10px] sm:text-xs font-medium text-white min-w-[24px] sm:min-w-[30px]">
-                            {{ $currentPage }}
+                        {{-- Halaman Info (Mobile) --}}
+                        <span class="md:hidden px-3 text-sm font-medium text-gray-700">
+                            Halaman {{ $ormas->currentPage() }} / {{ $ormas->lastPage() }}
                         </span>
 
-                        {{-- Halaman setelah current --}}
-                        @if($currentPage < $lastPage)
-                            <a href="{{ $ormas->url($currentPage + 1) }}" class="pagination-number inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-white text-[10px] sm:text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-red-300 transition min-w-[24px] sm:min-w-[30px]">
-                                {{ $currentPage + 1 }}
-                            </a>
-                        @endif
+                        {{-- Number Links (Desktop) --}}
+                        <div class="hidden md:flex items-center gap-1">
+                            @php
+                                $currentPage = $ormas->currentPage();
+                                $lastPage = $ormas->lastPage();
+                                $start = max(1, $currentPage - 1);
+                                $end = min($lastPage, $currentPage + 1);
+                            @endphp
 
-                        {{-- Ellipsis akhir --}}
-                        @if($showEndEllipsis)
-                            <span class="pagination-ellipsis inline-flex items-center justify-center px-1 sm:px-1.5 py-1 text-[10px] sm:text-xs font-medium text-gray-500 min-w-[16px] sm:min-w-[20px]">
-                                ...
-                            </span>
-                        @endif
+                            @if($currentPage > 2)
+                                <a href="{{ $ormas->url(1) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition text-xs">1</a>
+                                @if($currentPage > 3)
+                                    <span class="px-1 text-gray-500">...</span>
+                                @endif
+                            @endif
 
-                        {{-- Halaman Terakhir --}}
-                        @if($showLast && $currentPage < $lastPage - 1)
-                            <a href="{{ $ormas->url($lastPage) }}" class="pagination-number inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-white text-[10px] sm:text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-red-300 transition min-w-[24px] sm:min-w-[30px]">
-                                {{ $lastPage }}
-                            </a>
-                        @endif
+                            @for ($i = $start; $i <= $end; $i++)
+                                <a href="{{ $ormas->url($i) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border {{ $i == $currentPage ? 'border-red-600 bg-red-600 text-white font-bold' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100' }} transition text-xs">
+                                    {{ $i }}
+                                </a>
+                            @endfor
+
+                            @if($currentPage < $lastPage - 1)
+                                @if($currentPage < $lastPage - 2)
+                                    <span class="px-1 text-gray-500">...</span>
+                                @endif
+                                <a href="{{ $ormas->url($lastPage) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition text-xs">{{ $lastPage }}</a>
+                            @endif
+                        </div>
 
                         {{-- Next Page Link --}}
                         @if ($ormas->hasMorePages())
-                            <a href="{{ $ormas->nextPageUrl() }}" class="pagination-arrow inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-white text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-red-300 transition min-w-[28px] sm:min-w-[32px]">
-                                <i class="fas fa-chevron-right text-[9px] sm:text-xs"></i>
+                            <a href="{{ $ormas->nextPageUrl() }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-chevron-right text-xs"></i>
                             </a>
                         @else
-                            <span class="pagination-arrow inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-gray-300 bg-gray-100 text-xs sm:text-sm font-medium text-gray-400 cursor-not-allowed min-w-[28px] sm:min-w-[32px]">
-                                <i class="fas fa-chevron-right text-[9px] sm:text-xs"></i>
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed">
+                                <i class="fas fa-chevron-right text-xs"></i>
                             </span>
                         @endif
+                    </div>
+
+                    <!-- Input Lompat Halaman -->
+                    <div class="flex items-center gap-2 order-3">
+                        <label for="pageInput" class="text-xs sm:text-sm text-gray-600 whitespace-nowrap">Ke Halaman:</label>
+                        <form method="GET" action="{{ request()->url() }}" class="flex items-center gap-2" id="jumpForm">
+                            {{-- Pertahankan semua query string yang ada (search, filter, dll) --}}
+                            @foreach(request()->except('page') as $key => $value)
+                                @if(is_array($value))
+                                    @foreach($value as $v)
+                                        <input type="hidden" name="{{ $key }}[]" value="{{ $v }}">
+                                    @endforeach
+                                @else
+                                    <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                                @endif
+                            @endforeach
+                            
+                            <input type="number" id="pageInput" name="page" min="1" max="{{ $ormas->lastPage() }}" value="{{ $ormas->currentPage() }}" 
+                                   class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 text-xs sm:text-sm">
+                            <button type="submit" class="px-3 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 transition text-xs sm:text-sm font-medium">
+                                Go
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

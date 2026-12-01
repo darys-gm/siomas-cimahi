@@ -932,8 +932,12 @@
                         <i class="fab fa-instagram text-red-400"></i>
                         <span class="text-xs font-semibold text-gray-300 uppercase tracking-wider">Sosial Media</span>
                     </div>
+                    <!-- ============================================ -->
+                    <!-- PERBAIKAN: Menambahkan rel="noopener noreferrer" -->
+                    <!-- ============================================ -->
                     <a href="https://www.instagram.com/bakesbangpol.cimahi?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" 
                        target="_blank" 
+                       rel="noopener noreferrer"
                        class="text-gray-200 text-sm hover:text-red-400 transition">
                         @bakesbangpol.cimahi
                     </a>
