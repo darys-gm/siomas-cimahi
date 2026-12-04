@@ -25,6 +25,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // Middleware ini akan otomatis mencatat kunjungan user
         // di semua halaman publik (kecuali admin, login, api, dll)
         $middleware->appendToGroup('web', \App\Http\Middleware\TrackVisitor::class);
+
+        // ============================================
+        // REGISTRASI SECURITY HEADERS MIDDLEWARE
+        // ============================================
+        // Middleware ini berfungsi untuk menambahkan header keamanan
+        // (X-Frame-Options, CSP, dll) guna menutup celah dari hasil Pentest.
+        $middleware->appendToGroup('web', \App\Http\Middleware\SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

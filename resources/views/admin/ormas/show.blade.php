@@ -98,7 +98,8 @@
                     </div>
                     <div>
                         <p class="text-xs text-gray-400 uppercase tracking-wider">Tahun Daftar</p>
-                        <p class="font-semibold text-gray-800">{{ $ormas->created_at ? $ormas->created_at->format('Y') : '-' }}</p>
+                        <!-- PERBAIKAN: Mengambil dari kolom tahun_daftar -->
+                        <p class="font-semibold text-gray-800">{{ $ormas->tahun_daftar ?? '-' }}</p>
                     </div>
                 </div>
                 <div>

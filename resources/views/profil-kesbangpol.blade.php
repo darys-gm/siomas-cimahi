@@ -107,36 +107,41 @@
                         </div>
                     </div>
 
-                    <!-- Visi & Misi -->
+                    <!-- ============================================ -->
+                    <!-- VISI & MISI (DIPERBARUI SESUAI GAMBAR)       -->
+                    <!-- ============================================ -->
                     <div id="content-visimisi" class="content-section bg-white/95 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-lg border border-gray-100/50 overflow-hidden hidden">
                         <div class="p-3 sm:p-6 md:p-8">
-                            <div class="mb-3 sm:mb-6">
-                                <h3 class="text-base sm:text-xl font-bold text-red-600 mb-1.5 sm:mb-2">Visi</h3>
-                                <div class="bg-red-50/80 border border-red-200 rounded-lg p-2 sm:p-4">
-                                    <p class="text-gray-700 font-semibold text-center text-sm sm:text-lg">
-                                        "CIMAHI KOTA CERDAS"
-                                    </p>
-                                </div>
-                                <p class="text-gray-700 leading-relaxed text-justify text-xs sm:text-base mt-2 sm:mt-3">
-                                    Dalam Visi RPJPD Kota Cimahi tahun 2005-2025: Kota Cimahi dengan segala potensi dan keterbatasannya 
-                                    dituntut untuk menjadi kota yang CERDAS agar dapat bersaing dengan daerah-daerah lainnya. CERDAS, 
-                                    "CIMAHI KOTA CERDAS" adalah mewujudkan kota yang mampu mengatasi rintangan dan ancaman yang timbul, 
-                                    serta dapat mengambil kesempatan menjadi kota yang unggul, berbekal pada pengembangan kreativitas dalam 
-                                    produksi, egaliter dalam kehidupan yang demokratis, serta didukung masyarakat yang religius akan berdaya 
-                                    saing untuk dapat membangun kota yang terus maju dan berkembang menuju kemandirian pelayanan kota bagi 
-                                    kehidupan yang lebih baik.
+                            
+                            <!-- VISI -->
+                            <div class="mb-6">
+                                <h3 class="text-base sm:text-xl font-bold text-red-600 mb-2">Visi Kota Cimahi MANTAP</h3>
+                                <p class="text-gray-600 text-xs sm:text-sm mb-2">Mewujudkan</p>
+                                <p class="text-gray-800 font-bold text-sm sm:text-base mb-3">Cimahi Mantap</p>
+                                <p class="text-gray-700 italic text-xs sm:text-sm mb-4">
+                                    Melalui Kolaborasi antar generasi yang maju, unggul, dan berkelanjutan
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify text-xs sm:text-base">
+                                    <strong>"CIMAHI MANTAP"</strong> adalah visi misi Wali Kota dan Wakil Wali Kota Cimahi untuk mewujudkan Kota Cimahi yang Maju, Agamis, Nyaman, Teladan, dan Mandiri.
                                 </p>
                             </div>
 
+                            <!-- MISI -->
                             <div>
-                                <h3 class="text-base sm:text-xl font-bold text-red-600 mb-1.5 sm:mb-3">Misi</h3>
-                                <ol class="space-y-1.5 sm:space-y-3 text-xs sm:text-base text-gray-700 list-decimal list-inside text-justify">
-                                    <li><span class="font-semibold">Creative</span> - Dapat berkreasi dalam bentuk aslinya serta produktif</li>
-                                    <li><span class="font-semibold">Egalitarian</span> - Memandang kesamaan derajat manusia atau menjadi sifat dari demokratis</li>
-                                    <li><span class="font-semibold">Religious</span> - Sifat kota yang agamis mengamalkan Sila Ketuhanan Yang Maha Esa</li>
-                                    <li><span class="font-semibold">Developable</span> - Kota yang berkemampuan kompetitif untuk dibangun</li>
-                                    <li><span class="font-semibold">Accretive</span> - Kota memiliki nilai tambah untuk terus maju dan berkembang</li>
-                                    <li><span class="font-semibold">Sustainable</span> - Tercapainya kota yang dapat mencukupi kebutuhan warganya secara berkelanjutan</li>
+                                <h3 class="text-base sm:text-xl font-bold text-red-600 mb-3">Misi Kota Cimahi MANTAP</h3>
+                                <ol class="space-y-1.5 sm:space-y-2 text-xs sm:text-base text-gray-700 list-decimal list-inside text-justify">
+                                    <li>Pemerintahan Bersih dan Transparan</li>
+                                    <li>Pemberdayaan Ekonomi dan UMKM</li>
+                                    <li>Pendidikan dan Kesehatan Berkualitas</li>
+                                    <li>Infrastruktur dan Lingkungan Berkelanjutan</li>
+                                    <li>Pariwisata Kota (Urban Tourism) Budaya dan Kuliner</li>
+                                    <li>Penguasaan IPTEK</li>
+                                    <li>Olahraga dan Kesehatan</li>
+                                    <li>Konektivitas dan Kerjasama</li>
+                                    <li>Kolaborasi dan Partisipasi Publik</li>
+                                    <li>Pembangunan keberpihakan Terhadap Perempuan</li>
+                                    <li>Pemajuan kebudayaan Nasional</li>
+                                    <li>Ekonomi Pesantren</li>
                                 </ol>
                             </div>
                         </div>
